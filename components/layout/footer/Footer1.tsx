@@ -67,7 +67,7 @@ export default function Footer1() {
                 <div className="space4" />
                 <ul>
                   <li>
-                    <Link href="tel:#919437046877">
+                    <Link href="tel:+919437046877">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 24 24"

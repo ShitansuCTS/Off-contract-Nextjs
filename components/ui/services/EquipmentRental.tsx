@@ -4,6 +4,7 @@ import { Autoplay, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { useRef, useEffect, useState } from "react";
 import { BadgeCheck, BadgeX } from "lucide-react";
+import { createPortal } from "react-dom";
 
 
 // Data for slides
@@ -86,6 +87,22 @@ export default function EquipmentRental() {
       console.log("Swiper initialized:", swiperRef.current.swiper);
     }
   }, []);
+
+  useEffect(() => {
+    if (!isModalShowing) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsModalShowing(false);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isModalShowing]);
 
 
   const handleSubmit = async (
@@ -329,23 +346,22 @@ export default function EquipmentRental() {
           </div>
         </div>
 
-        {isModalShowing && (
+        {isModalShowing && createPortal(
           <div
             onClick={() => setIsModalShowing(false)}
             style={{
               position: "fixed",
               inset: 0,
-              width: "100%",
-              height: "100%",
               background: "rgba(15,23,42,0.7)",
               backdropFilter: "blur(5px)",
-              zIndex: 999999,
+              zIndex: 2147483000,
               overflowY: "auto",
-              padding: "30px",
+              padding: "clamp(12px, 4vw, 30px)",
               display: "flex",
-              alignItems: "center",
+              alignItems: "flex-start",
               justifyContent: "center",
-              marginTop: "70px"
+              minHeight: "100dvh",
+              boxSizing: "border-box",
             }}
           >
             <div
@@ -353,12 +369,16 @@ export default function EquipmentRental() {
               style={{
                 width: "100%",
                 maxWidth: "650px",
+                maxHeight: "calc(100dvh - 24px)",
+                overflowY: "auto",
                 background: "#ffffff",
                 borderRadius: "7px",
-                padding: "35px",
+                padding: "clamp(20px, 4vw, 35px)",
                 position: "relative",
                 boxShadow: "0px 15px 60px rgba(0,0,0,0.12)",
-                zIndex: 1000000,
+                zIndex: 1,
+                margin: "auto",
+                boxSizing: "border-box",
               }}
             >
               <button
@@ -479,7 +499,8 @@ export default function EquipmentRental() {
                 </div>
               </form>
             </div>
-          </div>
+          </div>,
+          document.body,
         )}
       </div>
     </>

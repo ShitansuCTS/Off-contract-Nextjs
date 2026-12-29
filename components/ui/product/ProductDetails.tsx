@@ -3,6 +3,7 @@
 import Layout from "@/components/layout/Layout";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import "@/styles/product-details.css";
 import { usePublicProductsStore } from "@/stores/usePublicProductsStore";
 import Skeleton from "react-loading-skeleton";
@@ -21,7 +22,6 @@ import {
     Tag,
     UserRound,
 } from "lucide-react";
-import { Button } from "bootstrap";
 
 
 type Product = {
@@ -73,6 +73,13 @@ export default function ProductDetails({ slug }: { slug: string }) {
     const fallbackImage = "/assets/img/all-images/products/5.jpeg";
 
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
+    const [inquiryLoading, setInquiryLoading] = useState(false);
+    const [inquiry, setInquiry] = useState({
+        name: "",
+        email: "",
+        phone: "",
+        message: "",
+    });
 
     useEffect(() => {
         fetchPublicProductDetails(slug);
@@ -85,6 +92,63 @@ export default function ProductDetails({ slug }: { slug: string }) {
             setSelectedImage(fallbackImage);
         }
     }, [product]);
+
+    useEffect(() => {
+        if (product) {
+            setInquiry({
+                name: "",
+                email: "",
+                phone: "",
+                message: `I am interested in ${product.title}`,
+            });
+        }
+    }, [product]);
+
+    const handleInquiryChange = (
+        event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    ) => {
+        setInquiry((current) => ({ ...current, [event.target.name]: event.target.value }));
+    };
+
+    const handleInquirySubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        if (!product || inquiryLoading) return;
+
+        setInquiryLoading(true);
+        try {
+            const response = await fetch(
+                `/api/v1/products/public/${encodeURIComponent(slug)}/inquiries`,
+                {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(inquiry),
+                },
+            );
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                toast.error(result.message || "Unable to submit your enquiry.");
+                return;
+            }
+
+            if (result.emailSent) {
+                toast.success("Your enquiry was sent to the product seller.");
+            } else {
+                toast.error(result.message || "Your enquiry was saved, but email delivery failed.");
+            }
+
+            setInquiry({
+                name: "",
+                email: "",
+                phone: "",
+                message: `I am interested in ${product.title}`,
+            });
+        } catch {
+            toast.error("Unable to submit your enquiry. Please try again.");
+        } finally {
+            setInquiryLoading(false);
+        }
+    };
 
     if (loading) {
         return (
@@ -417,30 +481,63 @@ export default function ProductDetails({ slug }: { slug: string }) {
 
                                                 <div className="space10" />
 
-                                                <div className="input-area">
-                                                    <input type="text" placeholder="Full Name" />
-                                                </div>
-
-                                                <div className="input-area">
-                                                    <input type="number" placeholder="Phone Number" />
-                                                </div>
-
-                                                <div className="input-area">
-                                                    <input type="email" placeholder="Email Address" />
-                                                </div>
-
-                                                <div className="input-area">
-                                                    <textarea
-                                                        rows={2}
-                                                        placeholder={`I am interested in ${product.title}`}
-                                                    />
-                                                </div>
-
-                                                <div className="input-area">
-                                                    <button type="submit" className="theme-btn1">
-                                                        Send Enquiry
-                                                    </button>
-                                                </div>
+                                                <form onSubmit={handleInquirySubmit}>
+                                                    <div className="input-area">
+                                                        <input
+                                                            type="text"
+                                                            name="name"
+                                                            placeholder="Full Name"
+                                                            autoComplete="name"
+                                                            minLength={2}
+                                                            maxLength={120}
+                                                            required
+                                                            value={inquiry.name}
+                                                            onChange={handleInquiryChange}
+                                                        />
+                                                    </div>
+                                                    <div className="input-area">
+                                                        <input
+                                                            type="tel"
+                                                            name="phone"
+                                                            placeholder="Phone Number"
+                                                            autoComplete="tel"
+                                                            minLength={10}
+                                                            maxLength={30}
+                                                            required
+                                                            value={inquiry.phone}
+                                                            onChange={handleInquiryChange}
+                                                        />
+                                                    </div>
+                                                    <div className="input-area">
+                                                        <input
+                                                            type="email"
+                                                            name="email"
+                                                            placeholder="Email Address"
+                                                            autoComplete="email"
+                                                            maxLength={254}
+                                                            required
+                                                            value={inquiry.email}
+                                                            onChange={handleInquiryChange}
+                                                        />
+                                                    </div>
+                                                    <div className="input-area">
+                                                        <textarea
+                                                            rows={3}
+                                                            name="message"
+                                                            placeholder={`I am interested in ${product.title}`}
+                                                            minLength={3}
+                                                            maxLength={5000}
+                                                            required
+                                                            value={inquiry.message}
+                                                            onChange={handleInquiryChange}
+                                                        />
+                                                    </div>
+                                                    <div className="input-area">
+                                                        <button type="submit" className="theme-btn1" disabled={inquiryLoading}>
+                                                            {inquiryLoading ? "Sending..." : "Send Enquiry"}
+                                                        </button>
+                                                    </div>
+                                                </form>
                                             </div>
 
 
