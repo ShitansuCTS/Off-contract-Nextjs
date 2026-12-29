@@ -27,6 +27,7 @@ export default function ContructionMaterials() {
 
     return (
         <div
+            id="construction-items"
             style={{
                 backgroundImage: "url('/assets/img/all-images/bg/bg1.png')",
                 backgroundPosition: "center center",

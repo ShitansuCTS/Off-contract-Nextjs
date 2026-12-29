@@ -3,7 +3,6 @@ import Slider from "react-slick";
 
 import Layout from "@/components/layout/Layout";
 import Link from "next/link";
-import CounterUp from "@/components/elements/CounterUp";
 import Cta from "../cta/Cta";
 import Testimonial1 from "@/components/sections/Testimonial1";
 export default function AboutPageUi() {
@@ -149,30 +148,24 @@ export default function AboutPageUi() {
                     <div className="row">
                       <div className="col-lg-4 col-md-4 col-6">
                         <div className="counter-boxarea text-center">
-                          <h2>
-                            <CounterUp className="counter">10</CounterUp>K
-                          </h2>
+                          <h3>Materials</h3>
                           <div className="space12" />
-                          <p>Homes Sold</p>
+                          <p>Construction supplies</p>
                         </div>
                       </div>
                       <div className="col-lg-4 col-md-4 col-6">
                         <div className="counter-boxarea text-center">
-                          <h2>
-                            <CounterUp className="counter">9</CounterUp>K
-                          </h2>
+                          <h3>Equipment</h3>
                           <div className="space12" />
-                          <p>Happy Client</p>
+                          <p>Rental solutions</p>
                         </div>
                       </div>
                       <div className="col-lg-4 col-md-4 col-6">
                         <div className="space20 d-md-none d-block" />
                         <div className="counter-boxarea text-center">
-                          <h2>
-                            <CounterUp className="counter">98</CounterUp>%
-                          </h2>
+                          <h3>Business</h3>
                           <div className="space12" />
-                          <p>Satisfaction Rate</p>
+                          <p>Network and support</p>
                         </div>
                       </div>
                     </div>

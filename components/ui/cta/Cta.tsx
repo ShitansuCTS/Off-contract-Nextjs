@@ -1,10 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
+import { createPortal } from "react-dom";
 
 const Cta = () => {
   const [showEnquiryPopup, setShowEnquiryPopup] = useState(false);
+  const [joinType, setJoinType] = useState<"Supplier" | "Contractor">("Supplier");
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     firstName: "",
@@ -14,6 +16,22 @@ const Cta = () => {
     subject: "",
     message: "",
   });
+
+  useEffect(() => {
+    if (!showEnquiryPopup) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setShowEnquiryPopup(false);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [showEnquiryPopup]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -112,6 +130,8 @@ const Cta = () => {
                         href="/sidebar-grid"
                         onClick={(e) => {
                           e.preventDefault();
+                          setJoinType("Supplier");
+                          setFormData((current) => ({ ...current, subject: "Supplier registration inquiry" }));
                           setShowEnquiryPopup(true);
                         }}
                         className="theme-btn1"
@@ -146,6 +166,8 @@ const Cta = () => {
                         className="theme-btn1"
                         onClick={(e) => {
                           e.preventDefault();
+                          setJoinType("Contractor");
+                          setFormData((current) => ({ ...current, subject: "Contractor registration inquiry" }));
                           setShowEnquiryPopup(true);
                         }}
                       >
@@ -183,22 +205,22 @@ const Cta = () => {
       </div>
 
       {/* SIMPLE ENQUIRY POPUP */}
-      {showEnquiryPopup && (
+      {showEnquiryPopup && createPortal(
         <div
           onClick={() => setShowEnquiryPopup(false)}
           style={{
             position: "fixed",
             inset: "0",
-            width: "100%",
-            height: "100%",
             background: "rgba(15,23,42,0.7)",
             backdropFilter: "blur(5px)",
-            zIndex: "999999",
+            zIndex: 2147483000,
             overflowY: "auto",
-            padding: window.innerWidth < 768 ? "15px" : "30px",
+            padding: "clamp(12px, 4vw, 30px)",
             display: "flex",
-            alignItems: window.innerWidth < 768 ? "flex-start" : "center",
+            alignItems: "flex-start",
             justifyContent: "center",
+            minHeight: "100dvh",
+            boxSizing: "border-box",
           }}
         >
           <div
@@ -206,13 +228,15 @@ const Cta = () => {
             style={{
               width: "100%",
               maxWidth: "650px",
+              maxHeight: "calc(100dvh - 24px)",
+              overflowY: "auto",
               background: "#ffffff",
-              borderRadius: window.innerWidth < 768 ? "7px" : "7px",
-              padding: window.innerWidth < 768 ? "22px 16px" : "35px",
+              borderRadius: "7px",
+              padding: "clamp(20px, 4vw, 35px)",
               position: "relative",
               boxShadow: "0px 15px 60px rgba(0,0,0,0.12)",
-              marginTop: window.innerWidth < 768 ? "0px" : "0px",
-              marginBottom: window.innerWidth < 768 ? "40px" : "0px",
+              margin: "auto",
+              boxSizing: "border-box",
             }}
           >
             {/* CLOSE BUTTON */}
@@ -220,8 +244,8 @@ const Cta = () => {
               onClick={() => setShowEnquiryPopup(false)}
               style={{
                 position: "absolute",
-                top: window.innerWidth < 768 ? "12px" : "18px",
-                right: window.innerWidth < 768 ? "12px" : "18px",
+                top: "12px",
+                right: "12px",
                 width: "40px",
                 height: "40px",
                 borderRadius: "50%",
@@ -242,28 +266,28 @@ const Cta = () => {
             <div
               style={{
                 textAlign: "center",
-                marginBottom: window.innerWidth < 768 ? "22px" : "30px",
+                marginBottom: "24px",
               }}
             >
               <h2
                 style={{
-                  fontSize: window.innerWidth < 768 ? "20px" : "35px",
-                  lineHeight: window.innerWidth < 768 ? "38px" : "52px",
+                  fontSize: "clamp(24px, 5vw, 35px)",
+                  lineHeight: 1.25,
                   fontWeight: "700",
                   color: "#0f172a",
                   marginBottom: "10px",
                 }}
               >
-                Enquiry Form
+                {joinType} Enquiry Form
               </h2>
 
               <p
                 style={{
-                  fontSize: window.innerWidth < 768 ? "12px" : "16px",
-                  lineHeight: window.innerWidth < 768 ? "24px" : "28px",
+                  fontSize: "16px",
+                  lineHeight: 1.6,
                   color: "#64748b",
                   margin: "0",
-                  padding: window.innerWidth < 768 ? "0 10px" : "0",
+                  padding: 0,
                 }}
               >
                 Fill out the form and our team will contact you shortly.
@@ -282,7 +306,7 @@ const Cta = () => {
                   onChange={handleChange}
                   style={{
                     width: "100%",
-                    height: window.innerWidth < 768 ? "35px" : "52px",
+                    height: "52px",
                     border: "1px solid #dbe2ea",
                     borderRadius: "5px",
                     padding: "0 16px",
@@ -304,7 +328,7 @@ const Cta = () => {
                   onChange={handleChange}
                   style={{
                     width: "100%",
-                    height: window.innerWidth < 768 ? "35px" : "52px",
+                    height: "52px",
                     border: "1px solid #dbe2ea",
                     borderRadius: "5px",
                     padding: "0 16px",
@@ -326,7 +350,7 @@ const Cta = () => {
                   onChange={handleChange}
                   style={{
                     width: "100%",
-                    height: window.innerWidth < 768 ? "35px" : "52px",
+                    height: "52px",
                     border: "1px solid #dbe2ea",
                     borderRadius: "5px",
                     padding: "0 16px",
@@ -348,7 +372,7 @@ const Cta = () => {
                   onChange={handleChange}
                   style={{
                     width: "100%",
-                    height: window.innerWidth < 768 ? "35px" : "52px",
+                    height: "52px",
                     border: "1px solid #dbe2ea",
                     borderRadius: "5px",
                     padding: "0 16px",
@@ -370,7 +394,7 @@ const Cta = () => {
                   onChange={handleChange}
                   style={{
                     width: "100%",
-                    height: window.innerWidth < 768 ? "35px" : "52px",
+                    height: "52px",
                     border: "1px solid #dbe2ea",
                     borderRadius: "5px",
                     padding: "0 16px",
@@ -391,7 +415,7 @@ const Cta = () => {
                   onChange={handleChange}
                   style={{
                     width: "100%",
-                    height: window.innerWidth < 768 ? "50px" : "90px",
+                    height: "90px",
                     border: "1px solid #dbe2ea",
                     borderRadius: "5px",
                     padding: "16px",
@@ -412,12 +436,12 @@ const Cta = () => {
                   className="theme-btn1"
                   style={{
                     width: "100%",
-                    height: window.innerWidth < 768 ? "30px" : "54px",
+                    height: "54px",
                     borderRadius: "5px",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: window.innerWidth < 768 ? "15px" : "16px",
+                    fontSize: "16px",
                     fontWeight: "600",
                     opacity: loading ? 0.7 : 1,
                     cursor: loading ? "not-allowed" : "pointer",
@@ -456,7 +480,8 @@ const Cta = () => {
               </div>
             </form>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

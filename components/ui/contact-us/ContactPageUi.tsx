@@ -1,7 +1,38 @@
+"use client";
+import { useState } from "react";
+import toast from "react-hot-toast";
 import Layout from "@/components/layout/Layout";
 import Link from "next/link";
 import Cta from "../cta/Cta";
 export default function ContactPageUi() {
+  const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({ firstName: "", lastName: "", email: "", phone: "", message: "" });
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData((current) => ({ ...current, [event.target.name]: event.target.value }));
+  };
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setLoading(true);
+    try {
+      const response = await fetch("/api/v1/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, subject: "Website contact inquiry", formType: "CONTACT", sourcePage: window.location.pathname, sourceWebsite: window.location.origin }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        toast.error(result.message || "Unable to send your message. Please try again.");
+        return;
+      }
+      toast.success("Thanks for reaching out. We’ll be in touch soon.");
+      setFormData({ firstName: "", lastName: "", email: "", phone: "", message: "" });
+    } catch {
+      toast.error("Unable to send your message. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <>
       <Layout headerStyle={1} footerStyle={1}>
@@ -80,7 +111,7 @@ export default function ContactPageUi() {
                         </div>
                         <div className="content">
                           <p>Email Address</p>
-                          <Link href="mailto:ofctechindia@gmail.com ">
+                          <Link href="mailto:ofctechindia@gmail.com">
                             ofctechindia@gmail.com
                           </Link>
                         </div>
@@ -142,36 +173,36 @@ export default function ContactPageUi() {
                 <div className="col-lg-5">
                   <div className="contact-form-area">
                     <h4>Get In Touch</h4>
-                    <div className="row">
+                    <form className="row" onSubmit={handleSubmit}>
                       <div className="col-lg-12">
                         <div className="input-area">
-                          <input type="text" placeholder="First Name" />
+                          <input type="text" name="firstName" placeholder="First Name" autoComplete="given-name" minLength={2} required value={formData.firstName} onChange={handleChange} />
                         </div>
                       </div>
                       <div className="col-lg-12">
                         <div className="input-area">
-                          <input type="text" placeholder="Last Name" />
+                          <input type="text" name="lastName" placeholder="Last Name" autoComplete="family-name" value={formData.lastName} onChange={handleChange} />
                         </div>
                       </div>
                       <div className="col-lg-12">
                         <div className="input-area">
-                          <input type="email" placeholder="Email Address" />
+                          <input type="email" name="email" placeholder="Email Address" autoComplete="email" required value={formData.email} onChange={handleChange} />
                         </div>
                       </div>
                       <div className="col-lg-12">
                         <div className="input-area">
-                          <input type="number" placeholder="Phone Number" />
+                          <input type="tel" name="phone" placeholder="Phone Number" autoComplete="tel" minLength={10} required value={formData.phone} onChange={handleChange} />
                         </div>
                       </div>
                       <div className="col-lg-12">
                         <div className="input-area">
-                          <textarea placeholder="Your Message" />
+                          <textarea name="message" placeholder="Your Message" value={formData.message} onChange={handleChange} />
                         </div>
                       </div>
                       <div className="col-lg-12">
                         <div className="input-area">
-                          <button type="submit" className="theme-btn1">
-                            Send Now{" "}
+                          <button type="submit" className="theme-btn1" disabled={loading}>
+                            {loading ? "Sending..." : "Send Now"}{" "}
                             <span className="arrow1">
                               <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -197,7 +228,7 @@ export default function ContactPageUi() {
                           </button>
                         </div>
                       </div>
-                    </div>
+                    </form>
                   </div>
                 </div>
               </div>
