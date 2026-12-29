@@ -39,3 +39,313 @@
   border-color: #d4d529;
   box-shadow: 0 10px 25px rgba(212, 213, 41, 0.3);
 }
+.construction-products-section {
+  padding: clamp(54px, 6vw, 82px) 0;
+  background:
+    linear-gradient(135deg, rgba(248, 251, 250, 0.97), rgba(239, 244, 242, 0.94)),
+    url("/assets/img/all-images/bg/bg1.png") center / cover;
+}
+
+.construction-products-heading {
+  max-width: 780px;
+  margin: 0 auto clamp(32px, 4vw, 52px);
+  text-align: center;
+}
+
+.construction-products-heading h2 {
+  margin: 0;
+  color: #0b2027;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.construction-products-heading p {
+  margin: 16px 0 0;
+  color: #60727a;
+  font-size: clamp(15px, 1.5vw, 18px);
+  line-height: 1.6;
+}
+
+.construction-product-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(0, 67, 63, 0.09);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(8, 23, 31, 0.055);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.construction-product-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 67, 63, 0.22);
+  box-shadow: 0 20px 42px rgba(8, 23, 31, 0.12);
+}
+
+.construction-product-image-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.construction-product-image {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: #e8efed;
+}
+
+.construction-product-image::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(180deg, transparent, rgba(4, 25, 28, 0.28));
+  content: "";
+  pointer-events: none;
+}
+
+.construction-product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms ease;
+}
+
+.construction-product-card:hover .construction-product-image img {
+  transform: scale(1.045);
+}
+
+.construction-product-category,
+.construction-product-availability {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.97);
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.construction-product-category {
+  top: 14px;
+  left: 14px;
+  max-width: calc(100% - 28px);
+  overflow: hidden;
+  padding: 8px 12px;
+  color: #064b47;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.construction-product-availability {
+  right: 14px;
+  bottom: 13px;
+  padding: 8px 11px;
+  color: #13764f;
+}
+
+.construction-product-availability > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #21a675;
+}
+
+.construction-product-availability.is-unavailable {
+  color: #a34236;
+}
+
+.construction-product-availability.is-unavailable > span {
+  background: #d45d50;
+}
+
+.construction-product-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 19px 19px 18px;
+}
+
+.construction-product-title-row {
+  display: flex;
+  min-height: 48px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.construction-product-title-row h3 {
+  margin: 0;
+  color: #0b2027;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.construction-product-title-row h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.construction-product-title-row h3 a:hover {
+  color: #08746c;
+}
+
+.construction-product-brand {
+  flex: 0 0 auto;
+  max-width: 86px;
+  overflow: hidden;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: #f0f5f3;
+  color: #49605e;
+  font-size: 10px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.construction-product-description {
+  display: -webkit-box;
+  min-height: 60px;
+  overflow: hidden;
+  margin: 10px 0 17px;
+  color: #65777c;
+  font-size: 13px;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.construction-product-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.construction-product-view-link {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 7px 6px 15px;
+  border-radius: 999px;
+  background: #00433f;
+  box-shadow: 0 7px 17px rgba(0, 67, 63, 0.15);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.construction-product-view-link:hover {
+  transform: translateY(-1px);
+  background: #075a54;
+  color: #fff;
+}
+
+.construction-product-view-link span {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: #d4d529;
+  color: #08171f;
+  font-size: 16px;
+}
+
+.construction-product-price {
+  flex: 0 0 auto;
+  padding: 9px 10px;
+  border: 1px solid #f0eed5;
+  border-radius: 10px;
+  background: #fffdf1;
+  color: #064b47;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.construction-product-price small {
+  color: #68787c;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.construction-product-skeleton-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: 0 !important;
+}
+
+.construction-product-skeleton .construction-product-card-body {
+  min-height: 225px;
+}
+
+.construction-products-message {
+  padding: 40px 20px;
+  border: 1px solid #e3ece9;
+  border-radius: 16px;
+  background: #fff;
+  color: #52666b;
+  text-align: center;
+}
+
+.construction-products-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 42px;
+}
+
+.construction-products-pagination button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.construction-products-pagination > span {
+  color: #71817e;
+  font-weight: 700;
+}
+
+.construction-product-card a:focus-visible,
+.construction-products-pagination button:focus-visible {
+  outline: 3px solid #d4d529;
+  outline-offset: 3px;
+}
+
+@media (max-width: 575px) {
+  .construction-product-card-body {
+    padding: 16px;
+  }
+
+  .construction-product-title-row {
+    min-height: 0;
+  }
+
+  .construction-product-title-row h3 {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .construction-product-card,
+  .construction-product-image img,
+  .construction-product-view-link {
+    transition: none;
+  }
+}
