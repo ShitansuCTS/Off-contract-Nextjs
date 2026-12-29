@@ -63,12 +63,7 @@ const menuItems = [
     roles: ["SUPPLIER", "AGENCY"],
     requireVerified: true,
   },
-  {
-    label: "KYC Details",
-    href: "/dashboard/admin/vendors",
-    icon: ShieldCheck,
-    roles: ["ADMIN"],
-  },
+
   {
     label: "Products",
     href: "#",
@@ -91,6 +86,12 @@ const menuItems = [
         roles: ["ADMIN"],
       },
     ],
+  },
+    {
+    label: "KYC Details",
+    href: "/dashboard/admin/vendors",
+    icon: ShieldCheck,
+    roles: ["ADMIN"],
   },
   {
     label: "KYC Verification",
