@@ -4,6 +4,8 @@
 .cta1-section-area{
     position: relative;
     z-index: 2;
+    // Keep the full CTA card clear of the footer, which follows its overlap margin.
+    padding-bottom: 140px;
     margin-bottom: -140px;
     .cta-bg-area{
         position: relative;

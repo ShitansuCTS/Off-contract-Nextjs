@@ -16,6 +16,12 @@ import CtaHome from "@/components/ui/home/CtaHome";
 import HomeCategory from "@/components/ui/category/HomeCategory"
 import EquipmentRental from "@/components/ui/services/EquipmentRental";
 
+export const metadata = {
+  title: "OFTECH | Construction Business Network in Odisha",
+  description:
+    "Connect with construction suppliers, contractors, and service providers across Odisha. Explore materials, equipment rental, finance, and insurance support.",
+};
+
 export default function Home() {
   return (
     <>

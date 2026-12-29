@@ -64,7 +64,7 @@ const RegisterForm = () => {
     <div
       className="min-vh-100 d-flex align-items-center"
       style={{
-        background: "#f5f7f9",
+        background: "#ffffff",
       }}
     >
       <div
@@ -74,6 +74,7 @@ const RegisterForm = () => {
           background: "#fff",
           boxShadow: "0 10px 40px rgba(0,0,0,0.06)",
           width: "100%",
+          minHeight: "100vh",
         }}
       >
         {/* LEFT SIDE */}

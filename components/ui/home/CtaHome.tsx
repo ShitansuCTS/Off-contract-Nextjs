@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function CtaHome() {
   return (
     <>
@@ -27,10 +29,9 @@ export default function CtaHome() {
                   platform.
                 </p>
                 <div className="space30" />
-                <form data-aos="fade-left" data-aos-duration={1100}>
-                  <input type="text" placeholder="Email Address" />
-                  <button type="submit" className="theme-btn4" style={{backgroundColor:"#cbcd30"}}>
-                    Join Now{" "}
+                <div data-aos="fade-left" data-aos-duration={1100}>
+                  <Link href="/contact-us" className="theme-btn4" style={{backgroundColor:"#cbcd30"}}>
+                    Talk to our team{" "}
                     <span className="arrow1">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -53,8 +54,8 @@ export default function CtaHome() {
                         <path d="M12 13H4V11H12V4L20 12L12 20V13Z" />
                       </svg>
                     </span>
-                  </button>
-                </form>
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

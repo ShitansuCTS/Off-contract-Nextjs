@@ -64,7 +64,7 @@ const LoginForm = () => {
     <div
       className="min-vh-100 d-flex align-items-center"
       style={{
-        background: "#004a95",
+        background: "#ffffff",
       }}
     >
       <div
@@ -74,6 +74,7 @@ const LoginForm = () => {
           background: "#a60000",
           boxShadow: "0 10px 40px rgba(0,0,0,0.06)",
           width: "100%",
+          minHeight: "100vh",
         }}
       >
         {/* LEFT SIDE */}
